@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Han Dürüm — шаурма в Стамбуле</title>
+  <meta name="description" content="Han Dürüm, Akbıyık Cd. no:67, Стамбул. Меню с ценами. Часы работы 08:00–01:00.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cg fill='%23ff7a2f'%3E%3Crect x='4' y='5' width='24' height='6' rx='3'/%3E%3Crect x='7' y='13' width='18' height='6' rx='3'/%3E%3Crect x='10' y='21' width='12' height='6' rx='3'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ПЕРВЫЙ ЭКРАН -->
+  <header class="hero">
+    <div class="topbar">
+      <p class="status" id="status"></p>
+      <div class="lang" role="group" aria-label="Язык / Dil / Language">
+        <button type="button" data-lang="ru" lang="ru" aria-label="Русский">RU</button>
+        <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe">TR</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+
+    <img class="hero-photo" src="img/hero.jpg" width="1536" height="1024" alt="" fetchpriority="high">
+    <!-- Искры от углей, рисует app.js -->
+    <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
+
+    <div class="hero-text">
+      <h1 lang="tr"><span>Han</span> <span>Dürüm</span></h1>
+      <p class="slogan" data-t="heroLine">Ваша шаурма, ваши правила</p>
+      <p class="hero-info">
+        <span lang="tr">Akbıyık Cd. no:67</span>, <span data-t="city">Стамбул</span>, <span class="nowrap">08:00–01:00</span>
+      </p>
+      <a class="button" href="#menu" data-t="cta">Собрать заказ</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- МЕНЮ: разделы и блюда подставляются из menu.js -->
+    <section id="menu" aria-labelledby="menu-title">
+      <h2 id="menu-title" class="visually-hidden" data-t="menu">Меню</h2>
+      <nav class="tabs" id="tabs" aria-labelledby="menu-title"></nav>
+      <div id="menu-list"></div>
+      <noscript><p class="noscript">Чтобы увидеть меню, включите JavaScript в браузере. / Menü için JavaScript'i açın. / Turn on JavaScript to see the menu.</p></noscript>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section class="contacts" id="contacts" aria-labelledby="contacts-title">
+      <img class="contacts-photo" src="img/spit.jpg" width="1024" height="1024" alt="" loading="lazy">
+      <div class="contacts-text">
+      <h2 id="contacts-title" data-t="contacts">Контакты</h2>
+      <dl>
+        <div>
+          <dt data-t="address">Адрес</dt>
+          <dd><span lang="tr">Akbıyık Cd. no:67</span>, <span data-t="city">Стамбул</span></dd>
+        </div>
+        <div>
+          <dt data-t="hours">Часы работы</dt>
+          <dd>08:00–01:00</dd>
+        </div>
+      </dl>
+      <a class="button button-line" target="_blank" rel="noopener noreferrer"
+         href="https://www.google.com/maps/search/?api=1&amp;query=Akb%C4%B1y%C4%B1k%20Cd.%20No%3A67%2C%20%C4%B0stanbul"
+         data-t="map">Открыть на карте</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-t="study">Учебный проект</p>
+    <p class="credits" data-t="photos">Изображения блюд созданы с помощью ИИ.</p>
+  </footer>
+
+  <!-- ПОЛОСКА КОРЗИНЫ: видна, когда что-то выбрано -->
+  <button type="button" class="orderbar" id="orderbar" aria-haspopup="dialog" hidden>
+    <span class="bar-info">
+      <strong id="bar-total"></strong>
+      <span id="bar-count"></span>
+    </span>
+    <span class="bar-button" data-t="cart">Корзина</span>
+  </button>
+  <p class="visually-hidden" id="live" aria-live="polite"></p>
+
+  <!-- ОКНО КОРЗИНЫ -->
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-in">
+      <div class="sheet-head">
+        <h2 id="sheet-title" data-t="cart">Корзина</h2>
+        <button type="button" class="close" id="close" data-t="close">Закрыть</button>
+      </div>
+      <ul id="sheet-list"></ul>
+      <p class="empty" id="empty" data-t="empty" hidden>Корзина пуста. Добавьте что-нибудь из меню.</p>
+      <div class="sheet-foot" id="sheet-foot">
+        <p class="total"><span data-t="total">Итого</span> <strong id="sheet-total"></strong></p>
+        <button type="button" class="clear" id="clear" data-t="clear">Очистить корзину</button>
+      </div>
+
+      <!-- ОФОРМЛЕНИЕ ЗАКАЗА -->
+      <form class="checkout" id="checkout" novalidate>
+        <h3 data-t="checkout">Оформление заказа</h3>
+
+        <label for="name" data-t="name">Имя</label>
+        <input id="name" type="text" autocomplete="given-name" maxlength="50" required aria-describedby="name-error">
+        <p class="error" id="name-error" hidden></p>
+
+        <fieldset>
+          <legend data-t="way">Как получить</legend>
+          <label class="way"><input type="radio" name="way" value="pickup" checked> <span data-t="pickup">Самовывоз</span></label>
+          <label class="way"><input type="radio" name="way" value="delivery" id="delivery"> <span data-t="delivery">Доставка</span></label>
+        </fieldset>
+
+        <div id="place-box" hidden>
+          <label for="place" data-t="place">Адрес доставки</label>
+          <input id="place" type="text" autocomplete="street-address" maxlength="200" required aria-describedby="place-error">
+          <p class="error" id="place-error" hidden></p>
+        </div>
+
+        <label for="comment" data-t="comment">Комментарий (необязательно)</label>
+        <textarea id="comment" rows="3" maxlength="300"></textarea>
+
+        <div class="checkout-buttons">
+          <button type="submit" class="button" data-t="send">Заказать</button>
+          <button type="button" class="button button-line" id="copy" data-t="copy">Скопировать заказ</button>
+        </div>
+        <p class="note" id="note" role="status"></p>
+        <textarea id="manual" rows="8" readonly hidden></textarea>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ОКНО ВЫБОРА: добавки к шаурме или напиток к сету -->
+  <dialog class="sheet" id="options" aria-labelledby="options-title">
+    <div class="sheet-in">
+      <div class="sheet-head">
+        <h2 id="options-title"></h2>
+        <button type="button" class="close" id="options-close" data-t="close">Закрыть</button>
+      </div>
+      <p class="sheet-hint" id="options-hint"></p>
+      <div id="options-list" role="group" aria-labelledby="options-title"></div>
+      <button type="button" class="button options-add" id="options-add"></button>
+    </div>
+  </dialog>
+
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
