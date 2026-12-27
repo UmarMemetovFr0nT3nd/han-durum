@@ -193,14 +193,15 @@
   });
   const ITEMS = [...DISHES, ...MINE];
 
-  // Что выбирают к блюду: к шаурме добавки (сколько угодно), к сету один напиток
+  // Что выбирают к блюду: к шаурме добавки (сколько угодно), к сету один напиток и добавки
   const OPTIONS = new Map();
   MENU.forEach((group) => {
     const drinks = MENU.find((one) => one.id === group.choose);
-    const options = group.extras ? EXTRAS
-      : drinks ? drinks.items.map(({ id, name }) => ({ id, name, price: 0 }))
-      : [];
-    group.items.forEach((item) => OPTIONS.set(item, { options, one: Boolean(drinks) }));
+    const drinkOptions = drinks ? drinks.items.map(({ id, name }) => ({ id, name, price: 0, drink: true })) : [];
+    group.items.forEach((item) => {
+      const extras = group.extras ? EXTRAS.filter((extra) => !item.without?.includes(extra.id)) : [];
+      OPTIONS.set(item, { options: [...drinkOptions, ...extras], one: Boolean(drinks) });
+    });
   });
   MINE.forEach((item) => {
     const options = BUILDER.fillings.flatMap(({ id, extra, price, name }) => {
@@ -250,7 +251,7 @@
   // Одна цифра для всех сетов: такой выгоды достигает каждый из них (шаг 5%). 0 значит не показывать
   const SETS = DISHES.filter((dish) => dish.includes);
   const TOP_SAVING = SETS.length === 0 ? 0 : Math.max(0, 5 * Math.floor(Math.min(...SETS.map((item) => (
-    Math.max(0, ...OPTIONS.get(item).options.map((drink) => saving(item, drink.id)))
+    Math.max(0, ...OPTIONS.get(item).options.filter((one) => one.drink).map((drink) => saving(item, drink.id)))
   ))) / 5));
 
   const findLine = (key) => cart.find((line) => lineKey(line.item, line.extras) === key);
@@ -268,7 +269,7 @@
         if (!item) continue;
         const { options, one } = OPTIONS.get(item);
         const chosen = options.filter((extra) => extras.includes(extra.id));
-        if (chosen.length !== extras.length || (one && chosen.length !== 1)) continue;
+        if (chosen.length !== extras.length || (one && chosen.filter((extra) => extra.drink).length !== 1)) continue;
         const key = [id, ...chosen.map((extra) => extra.id)].join("+");
         const before = lines.has(key) ? lines.get(key).n : 0;
         lines.set(key, { item, extras: chosen, n: Math.min(before + n, MAX) });
@@ -638,17 +639,18 @@
     $("options-title").textContent = item.name[lang];
     const { options, one } = OPTIONS.get(item);
     $("options-hint").textContent = one ? TEXT[lang].drink : TEXT[lang].extras;
-    $("options-list").replaceChildren(...options.map((extra, index) => {
+    $("options-list").replaceChildren(...options.flatMap((extra, index) => {
       const price = extraPrice(extra, item);
       const row = el("label", "extra");
       const box = el("input");
-      box.type = one ? "radio" : "checkbox";
-      box.name = "extra";
-      box.checked = one && index === 0;
+      box.type = extra.drink ? "radio" : "checkbox";
+      box.name = extra.drink ? "drink" : "extra";
+      box.checked = Boolean(extra.drink) && index === 0;
       box.id = "extra-" + extra.id;
       row.append(box, el("span", "", extra.name[lang]));
-      if (!one) row.append(el("span", "extra-price", (price ? "+" : "") + money(price)));
-      return row;
+      if (!extra.drink) row.append(el("span", "extra-price", (price ? "+" : "") + money(price)));
+      // В сете после напитков идут добавки со своим подзаголовком
+      return !extra.drink && options[index - 1]?.drink ? [el("p", "sheet-hint more", TEXT[lang].extras), row] : [row];
     }));
     drawAddButton();
     openSheet($("options"));

@@ -14,14 +14,14 @@
 // Ваш ник в Telegram, куда приходят заказы. Впишите между кавычками, без @
 const TELEGRAM = "UmarFr0nT3nd";
 
-// Добавки к шаурме. Цена прибавляется к цене шаурмы, 0 значит бесплатно
+// Добавки к шаурме и к сетам. Цена прибавляется к цене блюда, 0 значит бесплатно
 const EXTRAS = [
   { id: "peynir", price: 50, name: { ru: "Сыр", tr: "Ekstra peynir", en: "Cheese" } },
   { id: "aci-sos", price: 20, name: { ru: "Острый соус", tr: "Acı sos", en: "Hot sauce" } },
   {
     id: "duble-et",
     price: 150, // говядина, ягнёнок, адана, кёфте
-    priceFor: { "tavuk-doner": 120, "tavuk-sis": 120 }, // своя цена для шаурмы с курицей
+    priceFor: { "tavuk-doner": 120, "tavuk-sis": 120, "set-tavuk": 120 }, // своя цена для шаурмы и сета с курицей
     name: { ru: "Двойное мясо", tr: "Duble et", en: "Double meat" }
   },
   { id: "sogansiz", price: 0, name: { ru: "Без лука", tr: "Soğansız", en: "No onion" } }
@@ -80,16 +80,19 @@ const MENU = [
   {
     id: "setler",
     choose: "icecek", // напиток к сету выбирают из раздела с этим id, он входит в цену
+    extras: true, // к сету можно выбрать и добавки
+    // without: какие добавки к этому сету не предлагать
     // includes: из чего состоит сет. По этому списку сайт сам считает выгоду
     title: { ru: "Сеты", tr: "Setler", en: "Sets" },
     items: [
       {
         id: "set-han",
-        price: 530,
-        includes: [{ id: "et-doner", extras: ["duble-et"] }, { id: "mercimek" }],
+        price: 510,
+        without: ["duble-et"], // мясо здесь уже двойное
+        includes: [{ id: "kuzu-sis", extras: ["duble-et"] }, { id: "mercimek" }],
         photo: "img/set-han.jpg",
         name: { ru: "Ханский сет", tr: "Han set", en: "Han set" },
-        text: { ru: "Самая большая шаурма с двойной говядиной, чечевичный суп, напиток на выбор", tr: "En büyük dürüm, duble et döner, mercimek çorbası, seçtiğiniz içecek", en: "Our biggest dürüm with double beef, lentil soup, drink of your choice" }
+        text: { ru: "Самая большая шаурма с двойным ягнёнком, чечевичный суп, напиток на выбор", tr: "En büyük dürüm, duble kuzu şiş, mercimek çorbası, seçtiğiniz içecek", en: "Our biggest dürüm with double lamb, lentil soup, drink of your choice" }
       },
       {
         id: "set-tavuk",
@@ -98,6 +101,14 @@ const MENU = [
         photo: "img/set-tavuk.jpg",
         name: { ru: "Куриный сет", tr: "Tavuk set", en: "Chicken set" },
         text: { ru: "Шаурма с курицей, картофель фри, напиток на выбор", tr: "Tavuk döner dürüm, patates kızartması, seçtiğiniz içecek", en: "Chicken döner dürüm, french fries, drink of your choice" }
+      },
+      {
+        id: "set-et",
+        price: 450,
+        includes: [{ id: "et-doner" }, { id: "patates" }],
+        photo: "img/set-et.jpg",
+        name: { ru: "Говяжий сет", tr: "Et döner set", en: "Beef set" },
+        text: { ru: "Шаурма с говядиной, картофель фри, напиток на выбор", tr: "Et döner dürüm, patates kızartması, seçtiğiniz içecek", en: "Beef döner dürüm, french fries, drink of your choice" }
       },
       {
         id: "set-adana",

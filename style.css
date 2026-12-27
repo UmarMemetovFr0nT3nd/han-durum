@@ -320,6 +320,7 @@ footer { padding: 20px var(--side) 28px; color: var(--muted); font-size: 15px; b
 .close, .clear { min-height: 44px; padding: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
 .close:hover, .clear:hover { color: var(--text); }
 .sheet-hint { margin: 4px 0 8px; color: var(--muted); }
+.sheet-hint.more { margin-top: 24px; }
 .sheet .item { align-items: center; }
 .sheet .item h4 { font-size: 17px; }
 .line-extras { color: var(--text); }
@@ -337,7 +338,9 @@ footer { padding: 20px var(--side) 28px; color: var(--muted); font-size: 15px; b
 }
 .extra input { width: 26px; height: 26px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .extra-price { margin-left: auto; white-space: nowrap; }
-.options-add { width: 100%; margin-top: 24px; }
+/* Кнопка видна всегда, даже если список длинный */
+.options-bottom { position: sticky; bottom: 0; z-index: 1; margin: 12px 0 calc(-24px - env(safe-area-inset-bottom)); padding: 12px 0 calc(16px + env(safe-area-inset-bottom)); background: var(--panel); }
+.options-add { width: 100%; }
 
 .empty { padding: 24px 0; }
 .total { display: flex; justify-content: space-between; padding: 18px 0 8px; font-size: 24px; border-top: 1px solid #6b645f; }
@@ -397,6 +400,7 @@ footer { padding: 20px var(--side) 28px; color: var(--muted); font-size: 15px; b
   .group-note { margin: -16px 0 32px; font-size: 21px; }
   .cards { grid-template-columns: repeat(min(var(--count), 6), 1fr); gap: 40px 20px; }
   .group-main .cards { grid-template-columns: repeat(3, 1fr); gap: 48px 24px; }
+  .group-sets .cards { grid-template-columns: repeat(2, 1fr); }
   .group:not(.group-main) .card h4 { font-size: 18px; }
   .band img { aspect-ratio: 2 / 1; max-height: calc(100vh - 57px); }
   .deal { margin: -12px 0 36px; padding: 11px 26px; border-radius: 28px; font-size: 24px; }
@@ -429,6 +433,10 @@ footer { padding: 20px var(--side) 28px; color: var(--muted); font-size: 15px; b
   .sheet { width: 460px; height: 100vh; max-height: none; margin: 0 0 0 auto; border-radius: 0; }
   .sheet-in { padding: 32px; }
   .sheet .item h4, .sheet .item .price { font-size: 18px; }
+}
+
+@media (min-width: 1100px) {
+  .group-sets .cards { grid-template-columns: repeat(min(var(--count), 4), 1fr); gap: 48px 20px; }
 }
 
 /* Для людей, которые отключили анимацию в настройках устройства */
