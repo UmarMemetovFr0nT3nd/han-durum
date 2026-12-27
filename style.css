@@ -371,8 +371,19 @@ footer { padding: 20px var(--side) 28px; color: var(--muted); font-size: 15px; b
   .group-main .card h4 { font-size: 17px; grid-column: 1 / -1; }
   .group-main .card .price { font-size: 19px; grid-column: 1 / -1; }
   .group-sets .card { grid-template-rows: auto auto auto 1fr auto; }
+  /* Соседние карточки делят общие строки: фото, название, цена и описание стоят на одной линии */
+  @supports (grid-template-rows: subgrid) {
+    .cards, .group-main .cards { row-gap: 2px; margin-bottom: -26px; }
+    .card { grid-row: span 4; grid-template-rows: subgrid; margin-bottom: 26px; }
+    .group-sets .card { grid-row: span 5; grid-template-rows: subgrid; }
+  }
   .group-sets .photo img { object-fit: contain; object-position: 50% 28%; } /* сет виден целиком, вместе с напитком */
   .saving { padding: 4px 8px; font-size: 13px; white-space: nowrap; }
+}
+
+/* Самые узкие телефоны: вкладки помещаются в одну строку */
+@media (max-width: 350px) {
+  .tabs { gap: 6px; padding-inline: 12px; font-size: 14px; }
 }
 
 /* КОМПЬЮТЕР И ПЛАНШЕТ */
